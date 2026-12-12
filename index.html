@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yasashii Reader — やさしいリーダー | Hard Japanese, made readable</title>
+<meta name="description" content="Paste a Japanese city-hall, school, or hospital notice. Yasashii Reader adds furigana readings, plain-language explanations in simple Japanese and English, a readability score, and read-aloud — all on your device.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true">読</div>
+    <div>
+      <h1>Yasashii Reader <span class="jp">やさしいリーダー</span></h1>
+      <p>Hard Japanese, made readable — for everyone who lives here.</p>
+    </div>
+  </div>
+  <div class="badge">On-device · No account · Your text never leaves this page</div>
+</header>
+
+<main>
+  <section class="panel input-panel" aria-label="Input">
+    <h2>1 · Paste a notice <span class="jp">お知らせを貼る</span></h2>
+    <div class="samples" role="group" aria-label="Sample notices">
+      <button data-sample="city">🏛 City hall notice</button>
+      <button data-sample="school">🏫 School notice</button>
+      <button data-sample="health">🏥 Hospital note</button>
+    </div>
+    <label class="sr" for="input">Japanese text to make readable</label>
+    <textarea id="input" rows="9" placeholder="ここに日本語の文章を貼ってください… Paste Japanese text here"></textarea>
+    <button id="go" class="primary">Make it readable →</button>
+    <p class="hint">Try it: the samples are the kind of letters that decide rent support, school lunches, and medicine — and the kind many newcomers, grandparents, and kids quietly give up on.</p>
+  </section>
+
+  <section class="panel read-panel" aria-label="Readable version">
+    <div class="read-head">
+      <h2>2 · Read it <span class="jp">読む</span></h2>
+      <div class="controls">
+        <button id="listen" title="Read aloud">🔊 Listen</button>
+        <button id="furi" aria-pressed="true" title="Toggle furigana readings">ふりがな</button>
+        <button id="smaller" title="Smaller text">A−</button>
+        <button id="bigger" title="Bigger text">A+</button>
+        <button id="contrast" aria-pressed="false" title="High contrast">◐ Contrast</button>
+      </div>
+    </div>
+    <div id="meter" class="meter" hidden>
+      <div class="meter-top"><strong id="scoreNum">–</strong><span id="scoreLabel"></span></div>
+      <div class="bar"><div id="barFill"></div></div>
+      <div id="stats" class="stats"></div>
+    </div>
+    <div id="output" class="output" lang="ja" aria-live="polite">
+      <p class="empty">Your readable version will appear here.<br><span class="jp">難しい言葉には、読み方とやさしい説明が付きます。</span></p>
+    </div>
+    <div id="card" class="card" hidden></div>
+  </section>
+
+  <section class="panel words-panel" aria-label="Words to learn">
+    <h2>3 · Words you just unlocked <span class="jp">覚えたい言葉</span></h2>
+    <div id="words" class="words"><p class="empty">Words found in your text become flashcards here. Tap one to flip it.</p></div>
+    <button id="copyWords" hidden>Copy word list</button>
+  </section>
+</main>
+
+<section class="why">
+  <h2>Why this exists</h2>
+  <div class="why-grid">
+    <div><h3>The problem</h3><p>In Japan, the letters that matter most — city hall, school, hospital — are written in the hardest Japanese: dense kanji compounds and official jargon. If you can't read them, you miss deadlines, support money, and medicine instructions. Translation apps give you English, but they don't teach you to read the next letter yourself.</p></div>
+    <div><h3>One function, done carefully</h3><p>Paste text → every hard word gets its <em>furigana</em> reading and a plain explanation in simple Japanese <em>and</em> English, a readability score shows how hard the original really was, and read-aloud plus big-text / high-contrast modes serve low-vision and elderly readers. Found words become flashcards, so each letter makes the next one easier.</p></div>
+    <div><h3>The CS inside</h3><p>A longest-match tokenizer scans the text against a hand-built dictionary of 200+ official, school, medical, and everyday terms (申請書 beats 申請), then a readability model combines kanji ratio, sentence length, and hard-term density. Everything runs locally in your browser — private letters stay private.</p></div>
+  </div>
+</section>
+
+<footer>Built for BUILD 4 ALL (CS4ALL) · Solo project by tsuyu · Dictionary and explanations hand-written; AI tools used for development (see README)</footer>
+
+<script src="dict.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
